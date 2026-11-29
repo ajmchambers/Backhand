@@ -46,6 +46,7 @@ local function GetStanceBarPanel()
     end
     return nil
 end
+focusRouting.GetStanceBarPanel = GetStanceBarPanel
 
 -- Picks the panel from the native crossbar focus at the moment a paddle is
 -- pressed. The crossbar raises its focused bar one frame level above the

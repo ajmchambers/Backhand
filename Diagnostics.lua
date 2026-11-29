@@ -135,6 +135,7 @@ local function GetDiagnosticLines(separator)
         "Native crossbar focused: " .. (IsNativeCrossbarFocused() and "yes" or "no (a menu has gamepad focus)"),
         "Visual expanded: " .. (panelFrames[visualPanelIndex] and panelFrames[visualPanelIndex].expanded and "yes" or "no"),
         "Secure panel: " .. securePanelText,
+        "Per-stance paddles: " .. ns.stances.GetDiagnostic(separator),
         "Native style CVars: " .. GetNativeStyleDiagnostic(),
         "Native art: " .. GetNativeArtDiagnostic(),
         "Edit Mode: " .. (ns.editModeActive and "active" or "inactive") .. (ns.editModeCallbacksRegistered and " (listening for EditMode.Enter/Exit)" or " (integration unavailable)"),
@@ -169,7 +170,11 @@ local function GetDiagnosticLines(separator)
         end
 
         local conflicts = {}
+        local reserved = ns.stances.GetReservedSlots()
         for _, slot in ipairs(ns.nativeStorageSlots) do
+            reserved[#reserved + 1] = slot
+        end
+        for _, slot in ipairs(reserved) do
             for _, range in ipairs(ranges) do
                 if slot >= range.first and slot <= range.last then
                     conflicts[#conflicts + 1] = string.format("%d (%s)", slot, range.label)
